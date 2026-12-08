@@ -91,6 +91,7 @@ h1, h2, .artist-name, .saved-name { font-family: var(--display); font-weight: 90
 .artist-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg,#120e132c,transparent 45%); }
 .artist-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; transition: transform .35s ease; }
 .artist-card:hover .artist-photo img { transform: scale(1.025); }
+[data-artist="northline"] .artist-photo img, [data-artist="solara"] .artist-photo img { object-position: center 18%; }
 .artist-genre { position: absolute; top: 12px; left: 12px; color: #fff; background: #181918de; font-size: 9px; line-height: 1; padding: 7px 9px; }
 .preview-button, .save-button, .remove-button, .icon-close { display: inline-grid; place-items: center; border-radius: 50%; }
 .preview-button { z-index: 1; position: absolute; bottom: 10px; right: 10px; width: 42px; height: 42px; border: 1px solid #ffffffde; background: #181717c4; color: white; }
