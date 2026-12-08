@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ad.size" content="width=300,height=250">
+  <meta name="theme-color" content="#151411">
+  <title>After Dark Winnipeg · Festival planner ad</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../audio.js" defer></script>
+  <script src="ad.js" defer></script>
+</head>
+<body>
+  <main class="creative" aria-label="After Dark Winnipeg festival advertisement">
+    <div class="poster">
+      <div class="topline">
+        <span class="place"><i class="signal" aria-hidden="true"></i>Winnipeg, MB</span>
+        <time datetime="2027-08-20">Fri · 20 Aug 2027</time>
+      </div>
+      <h1>After<br>Dark<span aria-hidden="true">.</span></h1>
+      <button class="listen" type="button" aria-label="Listen to the electronic preview" aria-pressed="false" hidden>
+        <span class="sound-icon" aria-hidden="true"></span><span class="listen-text">Listen</span>
+      </button>
+    </div>
+    <form action="../index.html#lineup" method="get" target="_top">
+      <fieldset>
+        <legend>Choose your sound</legend>
+        <div class="genres">
+          <label><input type="radio" name="genre" value="electronic" checked><span>Electronic</span></label>
+          <label><input type="radio" name="genre" value="indie"><span>Indie</span></label>
+          <label><input type="radio" name="genre" value="soul"><span>Soul</span></label>
+        </div>
+      </fieldset>
+      <button class="launch" type="submit">Explore the lineup <span aria-hidden="true">↗</span></button>
+    </form>
+    <span class="sr-only" role="status" id="feedback"></span>
+  </main>
+</body>
+</html>

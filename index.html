@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151411">
+  <meta name="description" content="Discover six fictional artists, hear original music and build your own night at After Dark Winnipeg, an interactive festival planner.">
+  <meta property="og:title" content="After Dark Winnipeg · Festival Planner">
+  <meta property="og:description" content="Six artists. Three stages. Make the night yours. An interactive music festival concept.">
+  <meta property="og:image" content="https://jonnathandor.github.io/after-dark-winnipeg/assets/images/hero.jpg">
+  <title>After Dark Winnipeg — Festival Planner</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/BarlowCondensed-Black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="planner.js"></script>
+  <script defer src="info.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lineup">Skip to the lineup</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="./index.html" aria-label="After Dark Winnipeg home"><img alt="" width="32" height="32" src="assets/mark.svg"><span>AFTER DARK<span class="brand-city">WINNIPEG</span></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#lineup">Lineup</a>
+        <button class="nav-link" type="button" data-open-info>Festival info</button>
+        <button class="nav-schedule" type="button" data-open-lineup>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="15" height="15" aria-hidden="true"><path d="M6.5 4h11v16l-5.5-3.6L6.5 20z"/></svg>
+          My lineup <span data-saved-count>0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="festival-name">
+      <img class="hero-photo" src="assets/images/hero.jpg" alt="" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="festival-kicker"><span aria-hidden="true"></span>WINNIPEG MUSIC FESTIVAL</p>
+          <h1 id="festival-name">AFTER<br>DARK<span class="period">.</span></h1>
+          <p class="hero-sub">Electronic, indie &amp; soul. One night in Winnipeg.</p>
+          <a class="hero-cta" href="#lineup">Explore the lineup <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="poster-date" aria-label="Friday August 20, 2027"><span>FRIDAY</span><strong>AUG 20</strong><span>2027</span></div>
+      </div>
+    </section>
+    <div class="festival-bar">
+      <div class="shell bar-inner"><span><span class="dot"></span>WINNIPEG, MB</span><span>DOORS 6:00 PM</span><span>3 STAGES <b>/</b> 6 ARTISTS</span></div>
+    </div>
+    <section class="program shell" id="lineup" aria-labelledby="program-title">
+      <div class="program-heading">
+        <div><p class="section-kicker"><span></span> THE PROGRAM</p><h2 id="program-title">THE LINEUP<span>.</span></h2></div>
+        <p class="program-intro">Hear the artists. Save your sets. <br>Build a night that sounds like you.</p>
+      </div>
+      <div class="filters-bar">
+        <div role="group" aria-label="Filter artists by genre" class="filters">
+          <button type="button" data-genre="all" aria-pressed="true">All artists</button>
+          <button type="button" data-genre="electronic" aria-pressed="false">Electronic</button>
+          <button type="button" data-genre="indie" aria-pressed="false">Indie</button>
+          <button type="button" data-genre="soul" aria-pressed="false">Soul</button>
+        </div>
+        <span id="results-count"></span>
+      </div>
+      <p id="schedule-notice" hidden></p>
+      <div id="artists" class="artist-grid"></div>
+      <noscript>Enable JavaScript to hear the artists and save your sets.</noscript>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="brand" href="#festival-name"><img alt="" width="28" height="28" src="assets/mark.svg">AFTER DARK</a><p>A fictional Winnipeg festival · Portfolio demo</p><div><a href="ad/index.html">Interactive ad ↗</a><button type="button" data-open-info>Festival info</button></div></div></footer>
+  <p id="planner-status" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="lineup-dialog" class="drawer" aria-labelledby="saved-title">
+    <header class="drawer-head"><p class="section-kicker"><span></span> FESTIVAL PLANNER</p><button class="icon-close" type="button" data-close-lineup aria-label="Close my lineup">×</button></header>
+    <h2 id="saved-title">MY LINEUP<span>.</span></h2>
+    <p class="drawer-sub">Friday, August 20 · Winnipeg time</p>
+    <div id="conflicts"></div><div id="saved-sets"></div>
+    <p class="local-note">Your selections are saved in this browser.</p>
+  </dialog>
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+    <header class="drawer-head"><p class="section-kicker"><span></span> AFTER DARK WINNIPEG</p><form method="dialog"><button class="icon-close" type="submit" aria-label="Close festival info">×</button></form></header>
+    <h2 id="info-title">FESTIVAL INFO<span>.</span></h2>
+    <dl class="facts"><div><dt>When</dt><dd>Friday, August 20, 2027<br>Doors at 6:00 PM, Winnipeg time</dd></div><div><dt>Stages</dt><dd>Signal Hall · Echo Room · The Terrace</dd></div><div><dt>Plan your night</dt><dd>Hear an artist preview, then use the plus button to save their set. My lineup shows when your selections overlap.</dd></div></dl>
+    <p class="info-note">After Dark is a fictional festival built for this portfolio. The artists, schedules and instrumental previews were created for the demo.</p>
+  </dialog>
+</body>
+</html>
