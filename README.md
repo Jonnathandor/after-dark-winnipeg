@@ -25,7 +25,7 @@ node --test tests/*.cjs
 
 - `catalog.js` defines the artist records and calculates overlaps on a continuous festival clock across midnight. Sets that touch at their endpoints can both be attended.
 - `planner.js` handles filtering, audio controls, accessible lineup updates and browser storage. A conflict leaves both sets available for the visitor to decide.
-- `audio.js` manages one user-initiated preview at a time. The six stereo instrumentals were composed and synthesized for this demo, with no third-party performances or sampled recordings.
+- `audio.js` manages one user-initiated preview at a time. The waveform beneath each artist is sampled from the recording and shows elapsed playback time. The six stereo instrumentals were composed and synthesized for this demo, with no third-party performances or sampled recordings.
 - `ad/` uses an ordinary GET form to carry the selected genre to the planner, including when ad JavaScript is disabled. The portfolio placement includes an optimized image and loads audio on demand.
 
 The date, artists and venues are fictional. The concert and portrait images are AI-generated editorial illustrations. Barlow Condensed is distributed under the SIL Open Font License in `assets/fonts/OFL.txt`.

@@ -44,6 +44,9 @@
     player.preload = "none";
     player.src = new URL(nextSlug + ".ogg", audioDirectory).href;
 
+    player.addEventListener("timeupdate", () => {
+      if (player === active && status === "playing") announce("playing");
+    });
     player.addEventListener("ended", () => {
       if (player === active) announce("ended");
     });

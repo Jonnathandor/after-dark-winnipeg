@@ -31,7 +31,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .skip-link:focus { position: fixed; z-index: 10; background: white; padding: 1rem; }
 .shell { width: min(100%, 1600px); margin-inline: auto; padding-inline: clamp(22px, 6vw, 104px); }
-.masthead { color: var(--paper); background: #151513; }
+.masthead { position: sticky; top: 0; z-index: 3; color: var(--paper); background: #151513; }
 .header-inner, .masthead nav, .brand, .nav-schedule, .festival-kicker, .hero-cta,
 .bar-inner, .section-kicker, .program-heading, .filters-bar, .filters, .artist-heading,
 .artist-slot, .footer-inner, .footer-inner > div, .drawer-head, .saved-row { display: flex; align-items: center; }
@@ -72,7 +72,7 @@ h1, h2, .artist-name, .saved-name { font-family: var(--display); font-weight: 90
 .bar-inner > span + span { border-left: 1px solid #57584d; padding-left: clamp(18px,4.1vw,65px); }
 .dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; }
 .bar-inner b { color: var(--orange); }
-.program { padding-block: clamp(42px,5.1vw,76px) clamp(60px,7vw,110px); scroll-margin-top: 16px; }
+.program { padding-block: clamp(42px,5.1vw,76px) clamp(60px,7vw,110px); scroll-margin-top: 85px; }
 .program-heading { justify-content: space-between; align-items: flex-end; gap: 25px; }
 .section-kicker { gap: 9px; color: var(--muted); }
 .section-kicker > span { width: 20px; background: #c73d11; }
@@ -95,6 +95,18 @@ h1, h2, .artist-name, .saved-name { font-family: var(--display); font-weight: 90
 .preview-button, .save-button, .remove-button, .icon-close { display: inline-grid; place-items: center; border-radius: 50%; }
 .preview-button { z-index: 1; position: absolute; bottom: 10px; right: 10px; width: 42px; height: 42px; border: 1px solid #ffffffde; background: #181717c4; color: white; }
 .preview-button:is(:hover,[data-audio-status="playing"],[data-audio-status="loading"]) { color: var(--ink); border-color: var(--orange); background: var(--orange); }
+.artist-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 12px;
+  background: #24231f;
+}
+.wave-bars { width: min(66%, 185px); height: 16px; display: block; }
+.wave-track { color: #a8a497; }
+.wave-played { color: #ff8155; clip-path: inset(0 calc(100% - var(--wave-progress,0%)) 0 0); }
+.wave-time { color: #e0dbcf; white-space: nowrap; font: 500 10px/1 var(--mono); }
 .artist-body { padding-block: 12px 0; }
 .artist-heading { justify-content: space-between; gap: 8px; }
 .artist-name { text-transform: uppercase; letter-spacing: -.025em; line-height: 1; font-size: clamp(34px,3.05vw,50px); }

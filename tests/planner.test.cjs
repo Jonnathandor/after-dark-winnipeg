@@ -65,7 +65,7 @@ test("each published artist has a unique id and a feasible slot on the stage", (
   }
 });
 
-test("saving sets refreshes the lineup and overlap notice, and removing one resolves the conflict", () => {
+function plannerFixture() {
   const fs = require("node:fs");
   const path = require("node:path");
   const vm = require("node:vm");
@@ -87,8 +87,6 @@ test("saving sets refreshes the lineup and overlap notice, and removing one reso
   }
   const dialog = getNode("#lineup-dialog");
   dialog.querySelector = getNode;
-  const status = getNode("#planner-status");
-  const savedSets = getNode("#saved-sets");
   const values = new Map();
   const storage = {
     getItem: key => values.get(key) ?? null,
@@ -100,8 +98,25 @@ test("saving sets refreshes the lineup and overlap notice, and removing one reso
     window: new EventTarget(), localStorage: storage, location: { search: "" },
     document: { querySelector: getNode, querySelectorAll: () => [] }
   };
+  const grid = getNode("#artists");
+  const preview = getNode("preview-vela");
+  const wave = getNode("wave-vela");
+  const elapsed = getNode("elapsed-vela");
+  preview.dataset.preview = "vela";
+  preview.closest = () => ({querySelector: () => wave});
+  preview.setAttribute = (name, value) => { preview[name] = value; };
+  wave.querySelector = () => elapsed;
+  wave.style = {setProperty: (name, value) => { wave.style[name] = value; }};
+  grid.querySelectorAll = selector => selector === "[data-preview]" ? [preview] : [];
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../waveforms.js"), "utf8"), context);
   vm.runInNewContext(source, context);
+  return {getNode, values, window: context.window, preview, wave, elapsed};
+}
 
+test("saving sets refreshes the lineup and overlap notice, and removing one resolves the conflict", () => {
+  const { getNode, values } = plannerFixture();
+  const status = getNode("#planner-status");
+  const savedSets = getNode("#saved-sets");
   function clickAction(node, attribute, id) {
     const event = new Event("click");
     Object.defineProperty(event, "target", { value: {
@@ -124,4 +139,26 @@ test("saving sets refreshes the lineup and overlap notice, and removing one reso
   assert(getNode("#conflicts").hidden);
   assert(getNode("#schedule-notice").hidden);
   assert.deepEqual(JSON.parse([...values.values()][0]), ["northline"]);
+});
+
+test("waveform follows media time, holds while paused, fills on completion and resets when another artist plays", () => {
+  const { window, wave, elapsed, preview } = plannerFixture();
+  function audioState(slug, status, currentTime) {
+    window.dispatchEvent(new CustomEvent("afterdark:audio", {
+      detail: {slug, status, currentTime, duration: 8}
+    }));
+  }
+  assert.equal(elapsed.textContent, "0:00");
+  audioState("vela", "playing", 2.5);
+  assert.equal(elapsed.textContent, "0:02");
+  assert.equal(wave.style["--wave-progress"], "31.25%");
+  assert.equal(preview["aria-label"], "Pause Vela preview");
+  audioState("vela", "paused", 2.5);
+  assert.equal(elapsed.textContent, "0:02");
+  assert.equal(wave.dataset.audioStatus, "paused");
+  audioState("vela", "ended", 8);
+  assert.equal(wave.style["--wave-progress"], "100.00%");
+  audioState("northline", "playing", 1);
+  assert.equal(elapsed.textContent, "0:00");
+  assert.equal(wave.style["--wave-progress"], "0.00%");
 });

@@ -16,6 +16,7 @@
   let activeGenre = validGenre(new URLSearchParams(location.search).get("genre"));
   let saved = new Set();
   let useStorage = true;
+  const previewControls = new Map();
 
   try {
     saved = new Set(readSavedIds(localStorage.getItem(storageKey)));
@@ -40,6 +41,29 @@
     if (status) status.textContent = message;
   }
 
+  function timestamp(seconds) {
+    const wholeSeconds = Math.floor(seconds);
+    return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, "0")}`;
+  }
+
+  function waveform(id) {
+    const recording = window.AfterDarkWaveforms?.[id];
+    if (!recording) return "";
+    const path = recording.bars.map((value, index) => {
+      const height = Math.max(1, value / 100 * 18);
+      return `M${index * 4 + 2},${(10 - height / 2).toFixed(1)}v${height.toFixed(1)}`;
+    }).join("");
+    return `<div class="artist-wave" aria-hidden="true">
+      <svg class="wave-bars" viewBox="0 0 ${recording.bars.length * 4} 20" preserveAspectRatio="none" focusable="false">
+        <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+          <path class="wave-track" d="${path}"/>
+          <path class="wave-played" d="${path}"/>
+        </g>
+      </svg>
+      <span class="wave-time"><span class="wave-elapsed">0:00</span> / ${timestamp(recording.duration)}</span>
+    </div>`;
+  }
+
   function card(artist) {
     // Artist text is curated in catalog.js. URL and storage inputs are validated IDs.
     return `<article class="artist-card" data-artist="${artist.id}">
@@ -48,6 +72,7 @@
         <span class="artist-genre" data-style="${artist.genre}">${artist.genreLabel}</span>
         <button type="button" class="preview-button" data-preview="${artist.id}" aria-label="Play ${artist.name} preview">${icon("play")}</button>
       </div>
+      ${waveform(artist.id)}
       <div class="artist-body">
         <div class="artist-heading"><h3 class="artist-name">${artist.name}</h3>
           <button type="button" class="save-button" data-save="${artist.id}" aria-label="Save ${artist.name}" aria-pressed="false">${icon("plus")}</button>
@@ -59,17 +84,30 @@
   }
 
   function renderPreview(state) {
-    for (const button of grid.querySelectorAll("[data-preview]")) {
-      const id = button.dataset.preview;
+    for (const [id, control] of previewControls) {
+      const { button, wave, elapsed } = control;
       const current = state?.slug === id ? state.status : "idle";
-      if (button.dataset.audioStatus === current) continue;
-      button.dataset.audioStatus = current;
-      const playing = current === "playing" || current === "loading";
-      button.innerHTML = icon(playing ? "pause" : "play");
-      const label = `${playing ? "Pause" : "Play"} ${lookup.get(id).name} preview`;
-      button.setAttribute("aria-label", label);
-      button.title = label;
-      if (current === "error") announce("Preview unavailable. Select play to try again.");
+      const changed = button.dataset.audioStatus !== current;
+      if (!changed && current === "idle") continue;
+      if (changed) {
+        button.dataset.audioStatus = current;
+        const active = current === "playing" || current === "loading";
+        button.innerHTML = icon(active ? "pause" : "play");
+        const label = `${active ? "Pause" : "Play"} ${lookup.get(id).name} preview`;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        if (wave) wave.dataset.audioStatus = current;
+        if (current === "error") announce("Preview unavailable. Select play to try again.");
+      }
+      if (!wave) continue;
+      const duration = current !== "idle" && state.duration > 0 ? state.duration : window.AfterDarkWaveforms[id].duration;
+      let position = 0;
+      if (current === "ended") position = duration;
+      else if (current !== "idle") position = Math.min(duration, Math.max(0, state.currentTime || 0));
+      const progress = duration ? position / duration * 100 : 0;
+      wave.style.setProperty("--wave-progress", `${progress.toFixed(2)}%`);
+      const time = timestamp(position);
+      if (elapsed.textContent !== time) elapsed.textContent = time;
     }
   }
 
@@ -88,6 +126,11 @@
     for (const chip of chips) chip.setAttribute("aria-pressed", String(chip.dataset.genre === activeGenre));
     if (resultCount) resultCount.textContent = `${matches.length} ${matches.length === 1 ? "act" : "acts"}`;
     grid.innerHTML = matches.map(card).join("");
+    previewControls.clear();
+    for (const button of grid.querySelectorAll("[data-preview]")) {
+      const wave = button.closest(".artist-card").querySelector(".artist-wave");
+      previewControls.set(button.dataset.preview, { button, wave, elapsed: wave?.querySelector(".wave-elapsed") });
+    }
     refreshSaveControls();
     renderPreview(audio?.getState());
   }
